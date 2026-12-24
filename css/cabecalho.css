@@ -1,0 +1,100 @@
+/* ==========================================================
+   Cabeçalho: logo, data, abas e mensagem de aviso
+   ========================================================== */
+
+header {
+  background: var(--top);
+  color: #fff;
+  padding-block: 16px 0;
+  border-bottom: 3px solid var(--gold);
+}
+
+.marca {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.marca img {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  display: block;
+}
+
+.hd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hd h1 {
+  font-size: 28px;
+  color: #f5d565;
+}
+
+/* ---------- Seletor de data ---------- */
+
+.date {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.date button,
+.date input {
+  background: transparent;
+  color: #fff;
+  border-color: #ffffff66;
+  color-scheme: dark;
+}
+
+.date button {
+  width: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.date input {
+  width: 158px;
+}
+
+.date #hoje {
+  width: auto;
+  padding: 0 12px;
+  font-size: 15px;
+}
+
+/* ---------- Abas ---------- */
+
+nav {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+nav button {
+  background: none;
+  border: 0;
+  color: #fff;
+  border-radius: 8px 8px 0 0;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+nav button[aria-current=page] {
+  background: var(--gold);
+  color: var(--on);
+}
+
+/* ---------- Aviso ---------- */
+
+#msg {
+  background: var(--wa);
+  color: var(--wat);
+  padding-block: 10px;
+  font-size: 15px;
+}

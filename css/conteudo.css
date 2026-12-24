@@ -1,0 +1,325 @@
+/* ==========================================================
+   Conteúdo: formulário, painel, ajustes e barra de salvar
+   ========================================================== */
+
+main {
+  padding-block: 20px 120px;
+}
+
+/* ---------- Botões de departamento ---------- */
+
+.deps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.deps button {
+  background: var(--soft);
+  text-align: left;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+  align-content: space-between;
+  font-weight: 600;
+  line-height: 1.2;
+  font-size: 15px;
+}
+
+.deps button[aria-pressed=true] {
+  background: var(--act);
+  color: var(--on);
+  border-color: var(--act);
+}
+
+@media (max-width: 640px) {
+  .deps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deps button:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- Etiquetas de status ---------- */
+
+.tag {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  width: fit-content;
+  background: var(--soft);
+  color: var(--mut);
+}
+
+.ok {
+  background: var(--ok);
+  color: var(--okt);
+}
+
+.wa {
+  background: var(--wa);
+  color: var(--wat);
+}
+
+.er {
+  background: var(--er);
+  color: var(--ert);
+}
+
+/* ---------- Seções ---------- */
+
+section {
+  margin-top: 28px;
+}
+
+section > h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  color: #f5d565;
+}
+
+.hint {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+/* ---------- Responsáveis e status do dia ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chips [aria-pressed=true] {
+  background: var(--act);
+  color: var(--on);
+  border-color: var(--act);
+}
+
+.st {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.st button {
+  min-height: 54px;
+  font-weight: 600;
+}
+
+.st .ok[aria-pressed=true],
+.st .wa[aria-pressed=true],
+.st .er[aria-pressed=true] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+.st button[aria-pressed=false] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ---------- Linhas de indicador ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row small {
+  display: block;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.row.tot {
+  font-weight: 600;
+}
+
+.row.sub {
+  padding-left: 14px;
+}
+
+/* Campo numérico com botões − e + */
+.stp {
+  display: grid;
+  grid-template-columns: 44px 76px 44px;
+  gap: 4px;
+}
+
+.stp button {
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.stp input {
+  text-align: center;
+  padding-inline: 4px;
+  font-weight: 600;
+}
+
+.lnk {
+  border: 0;
+  background: none;
+  color: var(--act);
+  padding: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 8px 0 4px 14px;
+}
+
+/* ---------- Caixas, grades e registros ---------- */
+
+.box {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.g2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rec {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  gap: 4px;
+}
+
+.rec p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Barra fixa de salvar ---------- */
+
+.save {
+  position: fixed;
+  inset: auto 0 0;
+  background: var(--top);
+  border-top: 1px solid var(--gold);
+  padding-block: 10px max(10px, env(safe-area-inset-bottom));
+}
+
+.save .w {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.save span {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.save .pri {
+  min-height: 52px;
+  padding-inline: 22px;
+}
+
+/* ---------- Tabelas do painel ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  padding: 9px 6px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  font-size: 14px;
+  color: #f5d565;
+  font-weight: 600;
+}
+
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+td small {
+  display: block;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+tr.b td {
+  font-weight: 600;
+}
+
+tr.s td:first-child {
+  padding-left: 18px;
+}
+
+.bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 3px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--act);
+}
+
+@media (max-width: 480px) {
+  table {
+    font-size: 14px;
+  }
+
+  nav button {
+    padding: 10px 12px;
+  }
+}

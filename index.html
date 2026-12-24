@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Daily Operacional</title>
+  <meta name="claude:search" content="Formulário diário e painel do Daily Operacional, com cinco departamentos. Cada departamento escolhe o responsável, marca o status e digita os números do dia; o painel soma mês e ano e calcula absenteísmo, não atendimento e metas. Visual preto e dourado. Também chamado de daily, diário operacional ou painel de indicadores.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cabecalho.css">
+  <link rel="stylesheet" href="css/conteudo.css">
+</head>
+<body>
+
+  <!-- ========== Cabeçalho ========== -->
+  <header>
+    <div class="w">
+      <div class="hd">
+        <div class="marca">
+          <img alt="Grupo Golden Sat" src="img/logo.jpg">
+          <h1>Daily Operacional</h1>
+        </div>
+
+        <div class="date">
+          <button id="ant" aria-label="Dia anterior">‹</button>
+          <input type="date" id="dia" aria-label="Data do Daily">
+          <button id="prox" aria-label="Próximo dia">›</button>
+          <button id="hoje">Hoje</button>
+        </div>
+      </div>
+
+      <nav id="nav">
+        <button data-v="form">Preencher</button>
+        <button data-v="painel">Painel</button>
+        <button data-v="ajustes">Ajustes</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== Aviso ========== -->
+  <div id="msg" role="status" hidden>
+    <div class="w"></div>
+  </div>
+
+  <!-- ========== Conteúdo (desenhado pelo JavaScript) ========== -->
+  <main class="w" id="main">
+    <p>Carregando os dados…</p>
+  </main>
+
+  <!-- ========== Barra de salvar ========== -->
+  <div class="save" id="save" hidden>
+    <div class="w">
+      <span id="sinfo"></span>
+      <button class="pri" id="bsave">Salvar</button>
+    </div>
+  </div>
+
+  <!-- ========== Scripts (a ordem importa) ========== -->
+  <script src="js/utilitarios.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/formulario.js"></script>
+  <script src="js/painel.js"></script>
+  <script src="js/ajustes.js"></script>
+  <script src="js/desenho.js"></script>
+  <script src="js/eventos.js"></script>
+  <script src="js/dados.js"></script>
+</body>
+</html>
